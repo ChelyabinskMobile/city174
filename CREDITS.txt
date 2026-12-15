@@ -1,0 +1,27 @@
+VAPE CHELYABINSK ONLINE 3.1
+
+Модели CC0 1.0 от tevy — https://tevy.dev/models
+https://tevy.dev/models/casual-walker (hero.glb, citizen.glb)
+https://tevy.dev/models/hiker
+https://tevy.dev/models/road-worker
+https://tevy.dev/models/hatchback
+https://tevy.dev/models/delivery-van
+https://tevy.dev/models/park-bench
+https://tevy.dev/models/silver-birch
+https://tevy.dev/models/lombardy-poplar
+https://tevy.dev/models/hazel-shrub
+
+Материалы и панорама CC0 1.0 — https://polyhaven.com/license
+https://polyhaven.com/a/the_sky_is_on_fire — Greg Zaal, Rico Cilliers
+https://polyhaven.com/a/asphalt_02 — Dario Barresi, Charlotte Baglioni
+https://polyhaven.com/a/asphalt_04 — Jenelle van Heerden, Sergej Majboroda
+https://polyhaven.com/a/concrete_pavement — Charlotte Baglioni
+https://polyhaven.com/a/concrete_wall_004 — Dario Barresi, Charlotte Baglioni
+https://polyhaven.com/a/red_brick_03 — Rob Tuytel
+
+Three.js 0.160.1, GLTFLoader, KTX2Loader, RGBELoader, SkeletonUtils, RoundedBoxGeometry — MIT.
+MeshoptDecoder, KTX-Parse, zstddec, Zstandard, Basis Universal.
+Шрифты Manrope и Oswald — SIL Open Font License.
+Тексты лицензий в public/vendor. Для библиотеки ws см. ws/LICENSE.
+
+Фото устройств и трамвая предоставлены пользователем. Игровые модели выполнены по фотографиям.

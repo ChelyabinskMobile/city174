@@ -1,0 +1,39 @@
+{
+  "name": "vape-chelyabinsk-online",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Челябинск • Сетевая 3D-игра для браузера и ПК",
+  "main": "electron-main.js",
+  "bin": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node test.js",
+    "electron": "electron .",
+    "build:exe": "electron-builder --win portable",
+    "build:server-exe": "pkg . --targets node18-win-x64 --output VapeChelyabinsk-StandaloneServer.exe"
+  },
+  "pkg": {
+    "assets": [
+      "public/**/*",
+      "ws/**/*",
+      "city-server.js",
+      "backup.js"
+    ]
+  },
+  "build": {
+    "appId": "ru.chelyabinsk.vapeonline",
+    "productName": "VapeChelyabinsk",
+    "win": {
+      "target": "portable"
+    },
+    "files": [
+      "**/*",
+      "!savegame.json",
+      "!VapeChelyabinsk*.exe"
+    ]
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

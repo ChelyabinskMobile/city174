@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: city74-online
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: node --check server.js
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: GAME_PIN
+        value: ""
+      - key: SAVE_SECRET
+        generateValue: true
+      - key: NODE_VERSION
+        value: "22"

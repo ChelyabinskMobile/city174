@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vape Chelyabinsk Online</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three.js" } }
+    </script>
+    <script src="world.js"></script>
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="vignette"></div>
+    <main id="boot">
+      <div class="edition">
+        <span class="mark">74</span><span>ЧЕЛЯБИНСК</span><i></i><span>ЮЖНЫЙ УРАЛ</span><span class="liveBadge"><i></i>ONLINE</span>
+      </div>
+      <div class="intro">
+        <h1><span>VAPE</span><b>CHELYABINSK</b></h1>
+        <div class="mode"><i></i> OPEN CITY 4.0 · 2× КАРТА <em></em></div>
+        <div class="bootTags">
+          <span>🔥 7 моделей подов</span>
+          <span>⚡ 41 вкус энергетиков</span>
+          <span>🚋 Новые трамваи</span>
+          <span>☕ Кофе &amp; Пятёрочка</span>
+        </div>
+        <form id="enter" class="bootCard">
+          <label for="nick">ИМЯ ИГРОКА</label>
+          <div class="field">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21a8 8 0 0 1 16 0" /></svg
+            ><input id="nick" required maxlength="18" placeholder="Введи свой ник" autocomplete="off" />
+          </div>
+          <div class="field" id="pinRow" hidden>
+            <input
+              id="pin"
+              maxlength="64"
+              type="password"
+              placeholder="Общий код комнаты"
+              autocomplete="off"
+            />
+          </div>
+          <button id="join" disabled>
+            <span id="joinLabel">ЗАГРУЗКА ГОРОДА</span
+            ><svg viewBox="0 0 24 24"><path d="M2 12H21M14 5L21 12L14 19" /></svg>
+          </button>
+          <div id="error" role="status"></div>
+        </form>
+      </div>
+      <aside class="bootGuide">
+        <h3>Управление в городе</h3>
+        <div><kbd>WASD</kbd> Ходить / <kbd>Shift</kbd> Бег</div>
+        <div><kbd>ЛКМ</kbd> Парить / Пить (16 глотков)</div>
+        <div><kbd>E</kbd> Магазин / Кофе / Холодильник</div>
+        <div><kbd>B</kbd> Убрать в карман · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> Предметы</div>
+        <div><kbd>F</kbd> Заправка · <kbd>[</kbd><kbd>]</kbd> Ватты (10–100 W)</div>
+        <div><kbd>M</kbd> Большая карта · <kbd>R</kbd> Трамвай</div>
+      </aside>
+      <footer><span>18+</span> Все персонажи совершеннолетние. Все покупки за игровую валюту.</footer>
+    </main>
+    <div id="hud" hidden>
+      <div id="status">
+        <span class="mark">74</span>
+        <div>
+          <strong id="playerName"></strong>
+          <div class="tiny"><i id="dot"></i><span id="online"></span></div>
+        </div>
+        <div class="balance">
+          <strong id="money"></strong>
+          <div class="tiny" id="owned"></div>
+        </div>
+      </div>
+      <div id="flask">
+        <div><kbd>F</kbd> <span id="current"></span> <strong id="percent"></strong></div>
+        <div class="bar"><span id="fill"></span></div>
+        <div class="wattRow">
+          <button id="wattDown" type="button" title="Уменьшить ватты ([)">-</button>
+          <span id="wattLabel">50 W</span>
+          <button id="wattUp" type="button" title="Увеличить ватты (])">+</button>
+          <input id="wattRange" type="range" min="10" max="100" step="5" value="50" />
+        </div>
+      </div>
+      <div id="drawMeter" hidden>
+        Тяга <strong id="drawTime"></strong>
+        <div class="bar"><span id="drawValue"></span></div>
+      </div>
+      <div id="place"></div>
+      <div id="hint"></div>
+      <div class="radar">
+        <canvas width="360" height="360" id="mini"></canvas>
+        <div><kbd>M</kbd> КАРТА</div>
+      </div>
+      <div id="keys">
+        <span><kbd>WASD</kbd> Движение</span><span><kbd>ЛКМ</kbd> Парить / Пить</span
+        ><span><kbd>E</kbd> Действие</span><span><kbd>B</kbd> Карман</span><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> Под/Кофе/Энергос</span
+        ><span><kbd>F</kbd> Заправка</span><span><kbd>[</kbd><kbd>]</kbd> Ватты</span><span><kbd>C</kbd> Одежда</span
+        ><span><kbd>R</kbd> Трамвай</span><span><kbd>I</kbd> Инвентарь</span><span><kbd>T</kbd> Чат</span
+        ><span><kbd>Tab</kbd> Игроки</span><span><kbd>X</kbd> Выход</span><span><kbd>Esc</kbd> Меню</span>
+      </div>
+    </div>
+    <div id="shade" hidden></div>
+    <section id="chatPanel" class="panel" hidden>
+      <h2>Чат</h2>
+      <div id="chatLog"></div>
+      <form id="chat">
+        <input placeholder="Сообщение" id="msg" maxlength="240" autocomplete="off" /><button>Отправить</button>
+      </form>
+    </section>
+    <section id="players" class="panel" hidden>
+      <h2>Игроки</h2>
+      <div id="list"></div>
+    </section>
+    <section id="inventory" class="panel" hidden>
+      <h2>Инвентарь</h2>
+      <div id="items" class="cards"></div>
+      <div id="snacks"></div>
+      <h3>Жидкости</h3>
+      <div id="liquids"></div>
+    </section>
+    <section id="shopPanel" class="panel" hidden>
+      <h2 id="shopName"></h2>
+      <div class="actions">
+        <button id="toBag">Мои предметы</button><button id="out">Выйти на улицу</button>
+      </div>
+      <div id="goods" class="cards"></div>
+      <div id="owner"></div>
+    </section>
+    <section id="outfit" class="panel" hidden>
+      <h2>Гардероб</h2>
+      <div id="outfitList"></div>
+    </section>
+    <section id="lift" class="panel" hidden>
+      <h2 id="buildingName">ЖК Северный</h2>
+      <div id="floors"></div>
+      <button id="outside">Выйти на улицу</button>
+    </section>
+    <section id="pc" class="panel" hidden>
+      <h2>Крестики-нолики</h2>
+      <div id="turn"></div>
+      <div id="board"></div>
+      <button id="newGame">Новая партия</button>
+    </section>
+    <section id="mapPanel" class="panel" hidden>
+      <h2>Карта Челябинска</h2>
+      <div class="actions">
+        <select id="where"></select
+        ><button id="go">Ехать</button><button id="express">К трамваю</button>
+      </div>
+      <canvas width="1100" height="970" id="map"></canvas>
+      <div class="legend">
+        <span>▲ Вы</span> <b>◆ Вейп-шопы</b> <span>■ Продукты</span><span>Т · Трамвай</span> <em>● Игроки</em>
+      </div>
+    </section>
+    <section id="settings" class="panel" hidden>
+      <h2>Настройки</h2>
+      <label
+        >Детализация<select id="quality">
+          <option value="Low">Низкая</option>
+          <option value="Medium" selected>Средняя</option>
+          <option value="High">Высокая</option>
+          <option value="Ultra">Ультра</option>
+        </select></label
+      >
+      <label
+        >Масштаб картинки<select id="scale">
+          <option value="0.75">75%</option>
+          <option value="1" selected>100%</option>
+          <option value="1.25">125%</option>
+          <option value="1.5">150%</option>
+          <option value="2">200%</option>
+        </select></label
+      >
+      <label>Дальность обзора<input id="distance" type="range" min="54" max="155" value="112" /></label>
+      <label>Тени<input type="checkbox" id="shadows" checked /></label>
+      <label>Отражения<input type="checkbox" id="post" checked /></label>
+      <label>Дождь<input type="checkbox" id="rainy" checked /></label>
+      <label>Звуки игры<input type="checkbox" id="sound" checked /></label>
+      <h3>Управление</h3>
+      <p>
+        Вид от первого лица. WASD — движение, Shift — бег, пробел — прыжок. E — действие, F — вейп. Нажми на
+        улицу, чтобы управлять камерой мышью. M — карта и быстрые поездки. R — трамвай, C — одежда, I — вещи.
+        Внутри здания E — взаимодействие, L — лифт дома или выбор кабинета в школе, X — на улицу.
+      </p>
+      <p>
+        Удерживай ПКМ для свободного обзора. Зажми ЛКМ или Q и отпусти для выдоха. Короткий клик не расходует
+        жидкость. V — рассмотреть руку и предмет, H — скрыть интерфейс.
+      </p>
+      <button id="resume">Продолжить</button>
+    </section>
+    <section id="assembly" class="panel" hidden>
+      <h2><span id="benchName"></span> <span>/</span> Сборка</h2>
+      <div class="device">
+        <div id="stage"></div>
+        <div>
+          <div id="parts"></div>
+          <label id="juiceRow">Жидкость<select id="juice"></select></label>
+          <div id="soak" hidden>
+            <strong id="soakTime"></strong>
+            <div class="bar"><span id="soakFill"></span></div>
+          </div>
+          <p id="instruction"></p>
+          <button id="assemble">Собрать вейп</button> <button id="refill">Купить жидкость</button>
+        </div>
+      </div>
+    </section>
+    <section id="fridgePanel" class="panel" hidden>
+      <h2>Холодильник <span>/</span> Энергетики (101–141)</h2>
+      <form id="fridgeForm" class="fridgeCodeBar">
+        <input id="fridgeCode" type="text" inputmode="numeric" maxlength="3" placeholder="Введи код (напр. 118)" autocomplete="off" />
+        <button type="submit">Взять по коду</button>
+      </form>
+      <div id="fridgePreview" class="tiny"></div>
+      <div id="fridgeGrid" class="fridgeGrid"></div>
+    </section>
+    <section id="offer" class="panel" hidden>
+      <h2 id="offerTitle"></h2>
+      <p id="offerText"></p>
+      <button id="yes">Принять</button> <button id="no">Отказаться</button>
+    </section>
+    <section id="deal" class="panel" hidden>
+      <h2>Обмен</h2>
+      <form id="trade">
+        <label>Предмет<select id="item"></select></label
+        ><label>Количество<input type="number" id="count" value="1" min="1" max="99" /></label
+        ><label>Всего, руб.<input type="number" id="price" value="1000" min="0" max="999999" /></label
+        ><button>Предложить обмен</button>
+      </form>
+    </section>
+    <div id="notices" role="status"></div>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
